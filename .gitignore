@@ -10,3 +10,7 @@ public/
 .vercel/
 
 node_modules/
+
+# Google service-account keys must stay outside source control.
+preconstructionleads-*.json
+*.credentials.json

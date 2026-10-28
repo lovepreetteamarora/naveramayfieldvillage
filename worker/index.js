@@ -1,4 +1,5 @@
 import { register } from '../lib/registration.js';
+const json = (data,status) => Response.json(data,{status});
 // Build embeds the public files here. Private values come only from the hosting environment.
 const ASSETS = __PUBLIC_ASSETS__;
 export default {async fetch(request,env){const url=new URL(request.url);if(url.pathname==='/api/register')return register(request,env);if(!['GET','HEAD'].includes(request.method))return json({error:'Method not allowed.'},405);let pathname=url.pathname;if(pathname.endsWith('/'))pathname+='index.html';if(pathname==='/lpppc')pathname='/lpppc/index.html';const entry=ASSETS[pathname];if(!entry)return new Response('Page not found',{status:404,headers:{'Content-Type':'text/plain'}});const headers={'Content-Type':entry.type,'X-Content-Type-Options':'nosniff','Cache-Control':pathname.endsWith('.html')?'public, max-age=0, must-revalidate':'public, max-age=3600'};if(request.method==='HEAD')return new Response(null,{headers});const bytes=Uint8Array.from(atob(entry.body),c=>c.charCodeAt(0));return new Response(bytes,{headers})}};

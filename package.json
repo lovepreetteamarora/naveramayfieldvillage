@@ -4,11 +4,17 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/registration.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "validate": "node scripts/validate-artifact.mjs",
     "build:vercel": "node scripts/build-vercel.mjs"
   },
   "engines": {
     "node": "22.x"
+  },
+  "dependencies": {
+    "jose": "^6.2.13"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

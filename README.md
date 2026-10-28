@@ -12,7 +12,7 @@ Navera at Mayfield Village website for `naveramayfieldhomes.com`, operated by Te
 
 ## Run checks and build
 
-Requires Node.js 22 or newer. No dependency installation is needed.
+Requires Node.js 22 or newer. Run `npm ci` before building or testing.
 
 ```sh
 npm test
@@ -22,25 +22,30 @@ npm run validate
 
 Output: `dist/server/index.js` and `dist/.openai/hosting.json`.
 
-## Supabase lead capture
+## Google Sheets lead capture
 
-`POST /api/register` validates the public registration and sends it to Team Arora’s shared Supabase capture gateway. Navera uses the project slug `navera-mayfield-village` and domain `naveramayfieldhomes.com`. Private database reads are not exposed to visitors.
+`POST /api/register` validates registrations and saves each accepted enquiry to the private Google Sheets spreadsheet configured on the server. Navera uses project slug `navera-mayfield-village`. Visitors cannot read the sheet or access Google credentials.
 
-Configure these **server-only** secrets in hosting:
+Configure these **server-only** variables:
 
-- `LEAD_API_URL`
-- `LEAD_API_TOKEN` — Navera’s own project token
-- `LEAD_IP_SALT`
+- `GOOGLE_SHEETS_ID` — spreadsheet ID, not the full sharing link
+- `GOOGLE_SHEETS_TAB` — exact destination tab name
+- `GOOGLE_SERVICE_ACCOUNT_JSON` — complete service-account JSON stored as a private hosting secret
+- `LEAD_IP_SALT` — random private salt for abuse prevention
 
-The matching SHA-256 token hash must be registered in Supabase `lead_projects`. Never use another project’s token or place secrets in `site/`, source control or the hosting manifest.
+Share the specific spreadsheet with the service account as an Editor. Project-level Google Cloud admin access is unnecessary. Keep the spreadsheet's general access Restricted. Keep downloaded credentials outside this repository; `.gitignore` and `.vercelignore` also exclude the project's credential filenames.
 
-The form reports success only after a confirmed gateway save. Consent choices and project-specific answers are stored in `details`. No automatic email/SMS campaigns are created. Website rate limits are best-effort per server instance, with input limits and a honeypot in addition to gateway authentication.
+For a new empty tab, initialize the columns and header formatting with:
 
-The existing Sites project remains the publishing target. GitHub is the source repository. Custom-domain activation requires the pending DNS records documented in `research/domain-setup.md`.
+```sh
+node --env-file=.env.local scripts/setup-google-sheet.mjs
+```
 
-## Activation status
+The setup script refuses to overwrite an existing table with different headers. The form appends one row using `RAW` input so phone numbers stay as text and submitted text cannot become a spreadsheet formula. A ten-second deadline covers authentication and the save. Success requires Google to confirm one saved row. Failed requests return a retry message; a timeout after Google accepted a write can leave a row even though the visitor saw an error. Unique lead IDs help review possible repeated submissions.
 
-The server integration is implemented and locally tested. Supabase project registration and production activation are pending a renewed Supabase authorization. The currently published site retains its existing email-preparation flow until activation is verified. See `research/supabase-connection-status.md`.
+Stored fields include contact details, project interests, consent/version, campaign source/medium/name, page URL, a salted IP hash and browser information. Status starts as `New`; Status and Notes are available for team follow-up. No automatic email or SMS campaign is created. Rate limits remain best-effort per server instance.
+
+The original shared Supabase gateway remains supported only when `GOOGLE_SHEETS_ID` is absent, using `LEAD_API_URL`, `LEAD_API_TOKEN` and `LEAD_IP_SALT`. Its earlier pending activation notes in `research/` are historical. A configured Sheets destination takes priority and never silently falls back to another store on failure.
 
 ## Vercel deployment
 
@@ -49,6 +54,6 @@ The repository includes `vercel.json` with the **Other** framework preset,
 The build copies `site/` into `public/`; Vercel detects `api/register.js` as a
 Node.js Function. `lib/registration.js` is shared with the original Sites build.
 
-Set `LEAD_API_URL`, `LEAD_API_TOKEN`, and `LEAD_IP_SALT` in Vercel's production
-runtime environment once the Navera Supabase project registration is active.
+Set the four Google Sheets variables above in Vercel's production runtime
+environment and redeploy to activate them.
 Do not put their values in the static files or in `vercel.json`.

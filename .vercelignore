@@ -1,0 +1,7 @@
+.env*
+!.env.example
+preconstructionleads-*.json
+*.credentials.json
+research/
+tests/
+dist/
