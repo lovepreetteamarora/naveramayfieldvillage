@@ -1,4 +1,4 @@
-import { captureAttribution } from './attribution.js';
+import { captureAttribution } from './attribution.js?v=20261028';
 let attributionStorage;
 try { attributionStorage = window.localStorage; } catch {}
 const entryAttribution = captureAttribution({ pageUrl: location.href, referrer: document.referrer, storage: attributionStorage });
