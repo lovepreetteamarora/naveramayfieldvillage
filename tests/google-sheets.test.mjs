@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPair, exportPKCS8, jwtVerify } from 'jose';
 import { getSheetsToken, LEAD_HEADERS, sheetRange } from '../lib/google-sheets.js';
 import { register } from '../lib/registration.js';
+import { captureAttribution } from '../site/attribution.js';
 
 const { privateKey, publicKey } = await generateKeyPair('RS256', { extractable: true });
 const credentialJson = JSON.stringify({ type: 'service_account', client_email: 'test@example.iam.gserviceaccount.com', private_key: await exportPKCS8(privateKey) });
@@ -34,7 +35,7 @@ test('registration appends one RAW row and confirms only a verified Google save'
     assert.equal(target.origin, 'https://sheets.googleapis.com');
     assert.equal(target.searchParams.get('valueInputOption'), 'RAW');
     assert.equal(target.searchParams.get('insertDataOption'), 'INSERT_ROWS');
-    assert.ok(decodeURIComponent(target.pathname).includes("'Navera''s Leads'!A:W:append"));
+    assert.ok(decodeURIComponent(target.pathname).includes("'Navera''s Leads'!A:AM:append"));
     assert.equal(options.headers.Authorization, 'Bearer test-access-token');
     const { values } = JSON.parse(options.body);
     assert.equal(values.length, 1);
@@ -48,6 +49,9 @@ test('registration appends one RAW row and confirms only a verified Google save'
     assert.equal(values[0][17], 'New');
     assert.match(values[0][19], /^[a-f0-9-]{36}$/);
     assert.match(values[0][21], /^[a-f0-9]{32}$/);
+    assert.equal(values[0][23], 'qa');
+    assert.equal(values[0][24], 'Unclassified');
+    assert.equal(values[0][25], 'UTM parameters');
     assert.ok(!JSON.stringify(values).includes('gclid'));
     return Response.json({ updates: { updatedRows: 1, updatedRange: "'Navera''s Leads'!A2:W2" } });
   });
@@ -66,6 +70,32 @@ test('Google rejection, incomplete save confirmation, and network errors never r
     assert.equal(response.status, 503);
     assert.notEqual((await response.json()).leadAccepted, true);
   }
+});
+
+test('first/last source survives an untagged submission page and maps to the correct sheet columns', async () => {
+  const data = new Map();
+  const storage = { getItem: k => data.get(k), setItem: (k, v) => data.set(k, v) };
+  const origin = 'https://www.naveramayfieldvillage.com';
+  captureAttribution({ pageUrl: origin + '/?utm_source=facebook&utm_medium=paid_social&utm_campaign=first', storage });
+  captureAttribution({ pageUrl: origin + '/?utm_source=pinterest&utm_medium=paid_social&utm_campaign=latest&utm_content=pin1&utm_term=homes', storage });
+  const attribution = captureAttribution({ pageUrl: origin + '/lpppc/', referrer: origin, storage });
+  const response = await register(request({ ...valid, firstName: 'TEST', pageUrl: origin + '/lpppc/', attribution }), env, async (url, options) => {
+    const row = JSON.parse(options.body).values[0];
+    assert.equal(row[13], 'pinterest');
+    assert.equal(row[15], 'latest');
+    assert.equal(row[16], origin + '/lpppc/');
+    assert.equal(row[17], 'Test');
+    assert.equal(row[23], 'Pinterest Ads');
+    assert.equal(row[24], 'Paid Social');
+    assert.equal(row[26], origin + '/');
+    assert.equal(row[28], 'pin1');
+    assert.equal(row[29], 'homes');
+    assert.equal(row[30], 'Facebook Ads');
+    assert.equal(row[32], 'facebook');
+    assert.equal(row[34], 'first');
+    return Response.json({ updates: { updatedRows: 1, updatedRange: 'Sheet1!A4:AM4' } });
+  });
+  assert.equal((await response.json()).leadAccepted, true);
 });
 
 test('partially configured Sheets never falls back to another store', async () => {

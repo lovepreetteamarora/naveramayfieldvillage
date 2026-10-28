@@ -57,3 +57,21 @@ Node.js Function. `lib/registration.js` is shared with the original Sites build.
 Set the four Google Sheets variables above in Vercel's production runtime
 environment and redeploy to activate them.
 Do not put their values in the static files or in `vercel.json`.
+
+## Lead source attribution
+
+Source tracking is implemented in `site/attribution.js` and shared by browser/server. The first and latest meaningful entry are retained in local browser storage for up to 30 days per touch, without contact details or raw ad click identifiers. Internal navigation and direct returns do not overwrite a known campaign. Blocked storage falls back to the current page's signals. This is a custom first/latest source model, not GA4 attribution or proof of an ad impression.
+
+Existing A:W columns remain stable; X:AM add Lead Source, Lead Channel, Attribution Evidence, Landing Page, Referrer, Campaign Content/Term, and first-touch source/channel/campaign/page/referrer/timestamps. Existing N:P campaign columns contain the latest meaningful touch's UTMs, while Q remains the actual submission page. Existing rows are not backfilled with guessed sources. Run the setup script to append missing headers; it checks header compatibility and preserves records.
+
+Use consistent ad destination tags (replace the campaign name per project):
+
+- Google Search: `?utm_source=google&utm_medium=paid_search&utm_campaign=navera_launch`
+- Facebook ads: `?utm_source=facebook&utm_medium=paid_social&utm_campaign=navera_launch`
+- Instagram ads: `?utm_source=instagram&utm_medium=paid_social&utm_campaign=navera_launch`
+- Pinterest ads: `?utm_source=pinterest&utm_medium=paid_social&utm_campaign=navera_launch`
+- Organic Pinterest links: `?utm_source=pinterest&utm_medium=organic_social&utm_campaign=navera_content`
+
+Google click-ID presence identifies Google Ads, but the network remains unknown without an explicit medium. Untagged Facebook/Pinterest visits are social with paid/organic unknown; a social click ID alone does not prove an ad. Known search-engine referrers without paid signals are classified as organic search. Missing/hidden referrers and stripped tags can result in Direct / Unknown. This cannot reconstruct historical sources or identify every untagged ad.
+
+Zapier should map Lead Source/Channel, campaign fields and first-touch context into verified Follow Up Boss fields or inquiry description. Refresh fields after the schema extension. Keep test filters for First Name TEST and Status Test before CRM actions. Reserved TEST enquiries now receive Status Test at creation. Zapier and CRM delivery remain separately unverified.
