@@ -90,7 +90,16 @@ Reserved enquiries with First Name `TEST` push `generate_lead_test` with `is_tes
 
 For the Google Ads conversion tag, use Custom Event `generate_lead`, with project `navera-mayfield-village` and `is_test` false as additional conditions. Configure the correct Ads Conversion ID and Conversion Label, account goal/counting settings, the required Google tag/linking setup, and the appropriate analytics/ads consent behavior in the container. Do not infer analytics/ads consent from the email/SMS consent checkboxes. Keep one primary measurement path for this lead conversion to avoid duplicate counting through both direct Ads tags and GA4 imports.
 
-Installing the container does not configure Google Ads conversions. The published public container resource was version 1 with no active tags at the time of installation. Verify current GTM Preview/Tag Assistant results, the real conversion request and Google Ads diagnostics before calling Ads tracking active. Enhanced conversions/user-provided data and offline CRM imports are separate work; neither is enabled by this installation.
+Google Ads configuration added October 29, 2026 from the user-supplied Google tag and Lead - Navera Registration snippets:
+
+- `Google Ads | Navera | Base`: native Google Ads destination `AW-781461738`, Initialization - All Pages. This supplies destination/linking behavior; do not add a duplicate inline Google loader or redundant conversion linker.
+- Supplied Analytics ID `G-59P7QYQKQ3` resolves in GTM to `retailnoffice.com - GA4`. Keep that destination inactive for Navera pending explicit confirmation or a Navera-specific measurement ID.
+- `Google Ads | Navera | Saved registration`: native Google Ads Conversion Tracking, ID `781461738`, label `MqGtCLzpvq4dEOrR0PQC`.
+- Reuses `Navera | Saved registration`: exact `generate_lead`, hostname `^(www\.)?naveramayfieldvillage\.com$`. The production event is emitted only after confirmed storage acceptance; `generate_lead_test` never matches.
+- No fabricated conversion value or transaction ID. Account goal defaults apply. User-provided data capabilities, automatic contact-data detection and automatic form events are disabled. Enhanced conversions and offline CRM imports remain separate work.
+- No GA4 lead conversion import was created. Keep this direct Ads conversion as the sole primary measurement path for this action.
+
+Published-container evidence proves deployed tag configuration, not an attributed lead in Ads reporting. Verify Google Ads receipt and counting/Primary goal settings separately. Do not fire a fake production conversion to make an Inactive status disappear. The user reports a live CA$20/day campaign; this tracking work does not edit campaigns, ads, bidding, budgets or targeting.
 
 
 ## Pinterest tracking
@@ -113,4 +122,4 @@ Use this destination for Pinterest launch links:
 https://www.naveramayfieldvillage.com/lpppc/?utm_source=pinterest&utm_medium=paid_social&utm_campaign=navera_launch
 ```
 
-In Pinterest, finish the installation wizard, review Events overview for tag `2612814696497`, and choose Lead as the conversion event when available. Leave checkout/cart and unrelated event examples unused. Google Ads conversion configuration is still separate and requires its own Conversion ID and Label.
+In Pinterest, finish the installation wizard, review Events overview for tag `2612814696497`, and choose Lead as the conversion event when available. Leave checkout/cart and unrelated event examples unused. Google Ads uses its own conversion ID and label, documented above; Pinterest and Google Ads count their respective platform-attributed events.
