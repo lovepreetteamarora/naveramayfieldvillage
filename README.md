@@ -133,3 +133,8 @@ Pinterest account audit, October 29, 2026: advertiser `549770922608` (Navera pro
 The preferred public origin is `https://www.naveramayfieldvillage.com`. Keep the sitemap, robots sitemap directive, canonical links, Open Graph URLs/images and WebPage JSON-LD aligned with that origin. The sitemap includes only the homepage and privacy page. `/lpppc/` is a duplicate campaign landing page whose canonical points to the homepage; it is intentionally omitted from the sitemap.
 
 `lastmod` describes the actual page modification date. Do not automatically change every date on each deployment. A browser's XML "no style information" message is normal. A `chrome-extension://` script visible in its document tree is not part of the server sitemap; check raw HTTP content before editing XML to remove browser-injected elements.
+
+
+## Favicon
+
+All three public HTML pages use `/favicon.png?v=20261029`, a local copy of the 112×112 PNG favicon declared by `https://digreenhomes.com/navera--lp`. Original asset: `https://ss3.nyc3.digitaloceanspaces.com/bh-prod/6414bb89310def21c386e246/Website%20Content/Website_Content_Favicon_Dark.png`. Use a new version query when changing the favicon so returning browsers can refresh it.
