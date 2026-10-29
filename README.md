@@ -75,3 +75,19 @@ Use consistent ad destination tags (replace the campaign name per project):
 Google click-ID presence identifies Google Ads, but the network remains unknown without an explicit medium. Untagged Facebook/Pinterest visits are social with paid/organic unknown; a social click ID alone does not prove an ad. Known search-engine referrers without paid signals are classified as organic search. Missing/hidden referrers and stripped tags can result in Direct / Unknown. This cannot reconstruct historical sources or identify every untagged ad.
 
 Zapier should map Lead Source/Channel, campaign fields and first-touch context into verified Follow Up Boss fields or inquiry description. Refresh fields after the schema extension. Keep test filters for First Name TEST and Status Test before CRM actions. Reserved TEST enquiries now receive Status Test at creation. Zapier and CRM delivery remain separately unverified.
+
+## Google Tag Manager and Google Ads
+
+Navera uses container `GTM-THFKC347` on `/`, `/lpppc/` and `/privacy.html`, with the standard head bootstrap and body noscript fallback. Do not add a second standalone Google tag or another GTM loader for the same container. Each future project must use its intended container; this Navera ID is not a shared default for every website.
+
+After a confirmed saved real enquiry, the form pushes:
+
+```js
+{ event: 'generate_lead', project: 'navera-mayfield-village', form_name: 'navera_registration', is_test: false }
+```
+
+Reserved enquiries with First Name `TEST` push `generate_lead_test` with `is_test: true`. Failed requests and validation errors emit neither accepted-lead event. Contact details are not included in these events. The form script and tracking module use versioned URLs so returning visitors receive the changes.
+
+For the Google Ads conversion tag, use Custom Event `generate_lead`, with project `navera-mayfield-village` and `is_test` false as additional conditions. Configure the correct Ads Conversion ID and Conversion Label, account goal/counting settings, the required Google tag/linking setup, and the appropriate analytics/ads consent behavior in the container. Do not infer analytics/ads consent from the email/SMS consent checkboxes. Keep one primary measurement path for this lead conversion to avoid duplicate counting through both direct Ads tags and GA4 imports.
+
+Installing the container does not configure Google Ads conversions. The published public container resource was version 1 with no active tags at the time of installation. Verify current GTM Preview/Tag Assistant results, the real conversion request and Google Ads diagnostics before calling Ads tracking active. Enhanced conversions/user-provided data and offline CRM imports are separate work; neither is enabled by this installation.
