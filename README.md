@@ -91,3 +91,26 @@ Reserved enquiries with First Name `TEST` push `generate_lead_test` with `is_tes
 For the Google Ads conversion tag, use Custom Event `generate_lead`, with project `navera-mayfield-village` and `is_test` false as additional conditions. Configure the correct Ads Conversion ID and Conversion Label, account goal/counting settings, the required Google tag/linking setup, and the appropriate analytics/ads consent behavior in the container. Do not infer analytics/ads consent from the email/SMS consent checkboxes. Keep one primary measurement path for this lead conversion to avoid duplicate counting through both direct Ads tags and GA4 imports.
 
 Installing the container does not configure Google Ads conversions. The published public container resource was version 1 with no active tags at the time of installation. Verify current GTM Preview/Tag Assistant results, the real conversion request and Google Ads diagnostics before calling Ads tracking active. Enhanced conversions/user-provided data and offline CRM imports are separate work; neither is enabled by this installation.
+
+
+## Pinterest tracking
+
+Published October 29, 2026 in GTM version 4, `Navera Pinterest PageVisit and saved leads`:
+
+- Pinterest tag ID `2612814696497`, managed through GTM `GTM-THFKC347`. Do not add duplicate inline Pinterest base/event snippets.
+- `Pinterest | Navera | PageVisit`: All Pages; initializes the tag and tracks `pagevisit`.
+- `Pinterest | Navera | Lead`: tracks `lead`, with `lead_type` set to `Navera at Mayfield Village`.
+- Trigger `Navera | Saved registration`: exact custom event `generate_lead`, and Page Hostname matches `^(www\.)?naveramayfieldvillage\.com$`.
+- `generate_lead_test`, failed submissions, page loads and direct/reloaded pages do not match the Lead trigger. Keep the existing accepted-save gate in the form.
+- Older tag `2612683305402` is paused in this Navera container to prevent conflicting initialization. This does not pause tags in other containers.
+- No static example event IDs, invented purchase values, email placeholders or enhanced-match contact data. Pinterest Conversions API is not configured.
+
+The public GTM resource confirms the PageVisit and Lead rules and the older tag's paused state. Pinterest scripts were observed on the public website. A successful real Lead receipt in Pinterest Ads Manager remains a separate verification boundary. Do not create a fake live conversion to make the dashboard appear active. Installation may take up to 24 hours to appear in Ads Manager.
+
+Use this destination for Pinterest launch links:
+
+```text
+https://www.naveramayfieldvillage.com/lpppc/?utm_source=pinterest&utm_medium=paid_social&utm_campaign=navera_launch
+```
+
+In Pinterest, finish the installation wizard, review Events overview for tag `2612814696497`, and choose Lead as the conversion event when available. Leave checkout/cart and unrelated event examples unused. Google Ads conversion configuration is still separate and requires its own Conversion ID and Label.
