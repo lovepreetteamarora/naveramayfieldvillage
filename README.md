@@ -138,3 +138,8 @@ The preferred public origin is `https://www.naveramayfieldvillage.com`. Keep the
 ## Favicon
 
 All three public HTML pages use `/favicon.png?v=20261029`, a local copy of the 112×112 PNG favicon declared by `https://digreenhomes.com/navera--lp`. Original asset: `https://ss3.nyc3.digitaloceanspaces.com/bh-prod/6414bb89310def21c386e246/Website%20Content/Website_Content_Favicon_Dark.png`. Use a new version query when changing the favicon so returning browsers can refresh it.
+
+
+## SEO metadata and structured data
+
+The homepage, campaign landing page and privacy page include page-specific titles/descriptions, canonical links, index/follow directives, complete Open Graph/Twitter cards, and JSON-LD for Team Arora, this website, the page and its image. Project pages also identify the actual Navera project and broad Brampton location. `/lpppc/` remains canonicalized to the homepage. See `research/seo-tags-2026-10-29.md` for the keyword/intent map, source facts, schema scope and verification boundaries. Keep publisher identity as Team Arora and preserve tracking and verification tags when editing metadata.

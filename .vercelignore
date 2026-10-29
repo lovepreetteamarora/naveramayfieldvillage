@@ -5,3 +5,7 @@ preconstructionleads-*.json
 research/
 tests/
 dist/
+
+.seo-cache/
+
+.openai/local/
