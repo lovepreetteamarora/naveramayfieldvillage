@@ -93,7 +93,7 @@ For the Google Ads conversion tag, use Custom Event `generate_lead`, with projec
 Google Ads configuration added October 29, 2026 from the user-supplied Google tag and Lead - Navera Registration snippets:
 
 - `Google Ads | Navera | Base`: native Google Ads destination `AW-781461738`, Initialization - All Pages. This supplies destination/linking behavior; do not add a duplicate inline Google loader or redundant conversion linker.
-- Supplied Analytics ID `G-59P7QYQKQ3` resolves in GTM to `retailnoffice.com - GA4`. Keep that destination inactive for Navera pending explicit confirmation or a Navera-specific measurement ID.
+- `Google Analytics | Navera | Base`: Analytics destination `G-TLB5C57ETE`, Initialization - All Pages. This is the corrected Navera measurement ID supplied by the user. The earlier `G-59P7QYQKQ3` ID belonged to `retailnoffice.com - GA4` and must not be used for Navera.
 - `Google Ads | Navera | Saved registration`: native Google Ads Conversion Tracking, ID `781461738`, label `MqGtCLzpvq4dEOrR0PQC`.
 - Reuses `Navera | Saved registration`: exact `generate_lead`, hostname `^(www\.)?naveramayfieldvillage\.com$`. The production event is emitted only after confirmed storage acceptance; `generate_lead_test` never matches.
 - No fabricated conversion value or transaction ID. Account goal defaults apply. User-provided data capabilities, automatic contact-data detection and automatic form events are disabled. Enhanced conversions and offline CRM imports remain separate work.
