@@ -1,6 +1,6 @@
 # naveramayfieldvillage
 
-Navera at Mayfield Village website for `naveramayfieldhomes.com`, operated by Team Arora. The public design follows the supplied Navera landing-page reference.
+Navera at Mayfield Village website for `www.naveramayfieldvillage.com`, operated by Team Arora. The public design follows the supplied Navera landing-page reference.
 
 ## Project files
 
@@ -126,3 +126,10 @@ https://www.naveramayfieldvillage.com/lpppc/?utm_source=pinterest&utm_medium=pai
 In Pinterest, finish the installation wizard, review Events overview for tag `2612814696497`, and choose Lead as the conversion event when available. Leave checkout/cart and unrelated event examples unused. Google Ads uses its own conversion ID and label, documented above; Pinterest and Google Ads count their respective platform-attributed events.
 
 Pinterest account audit, October 29, 2026: advertiser `549770922608` (Navera profile / Five Oaks Oakville ad-account label) contains active campaign `626760181476`, `Navera Mayfield Village - Leads - Brampton`, objective Consideration. This same advertiser's manual tag-installation screen supplies ID `2612814696497`, matching the live website tag. Do not replace this ID based on an unverified account-mismatch claim. Account ownership does not prove event receipt or campaign attribution.
+
+
+## Canonical domain and sitemap
+
+The preferred public origin is `https://www.naveramayfieldvillage.com`. Keep the sitemap, robots sitemap directive, canonical links, Open Graph URLs/images and WebPage JSON-LD aligned with that origin. The sitemap includes only the homepage and privacy page. `/lpppc/` is a duplicate campaign landing page whose canonical points to the homepage; it is intentionally omitted from the sitemap.
+
+`lastmod` describes the actual page modification date. Do not automatically change every date on each deployment. A browser's XML "no style information" message is normal. A `chrome-extension://` script visible in its document tree is not part of the server sitemap; check raw HTTP content before editing XML to remove browser-injected elements.
